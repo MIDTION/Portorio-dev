@@ -1,0 +1,221 @@
+.panel {
+  --sg-cap: color-mix(in srgb, var(--accent) 21%, var(--surface));
+  --sg-glass: color-mix(in srgb, var(--accent) 36%, var(--surface));
+  --sg-front: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  --sg-side: color-mix(in srgb, var(--accent) 17%, var(--surface));
+  --sg-socket: var(--surface);
+  --sg-hot: var(--accent);
+  --sg-edge: color-mix(in srgb, var(--accent) 82%, var(--ink));
+  --sg-trace: color-mix(in srgb, var(--accent) 52%, var(--surface));
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  isolation: isolate;
+  color: var(--ink);
+  font-family: inherit;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--surface) 83%, transparent),
+    color-mix(in srgb, var(--surface) 48%, transparent)
+  );
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+:global(html[data-theme="light"]) .panel {
+  --sg-glass: color-mix(in srgb, var(--accent) 27%, white);
+  --sg-edge: color-mix(in srgb, var(--accent) 72%, var(--ink));
+  --sg-trace: color-mix(in srgb, var(--accent) 62%, var(--muted));
+}
+.heading,
+.caption {
+  position: relative;
+  z-index: 1;
+  padding: 15px 20px;
+}
+.heading,
+.controls,
+.title,
+.figureId,
+.tabs,
+.play {
+  display: flex;
+  align-items: center;
+}
+.heading,
+.controls {
+  justify-content: space-between;
+  gap: 8px;
+}
+.heading {
+  border-bottom: 1px solid var(--line);
+}
+.title {
+  gap: 9px;
+  font-weight: 650;
+  font-size: 0.88rem;
+  letter-spacing: -0.02em;
+}
+.title i {
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--accent);
+  transform: rotate(45deg);
+  box-shadow: inset 0 0 0 2px var(--surface);
+  background: var(--accent);
+}
+.figureId,
+.route,
+.summaries {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  color: var(--muted);
+}
+.figureId {
+  font-size: 0.61rem;
+  letter-spacing: 0.1em;
+  gap: 8px;
+}
+.figureId span {
+  color: var(--sg-trace);
+}
+.stage {
+  aspect-ratio: 600/382;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 50% 60%,
+    color-mix(in srgb, var(--accent) 9%, transparent),
+    transparent 63%
+  );
+}
+.grid,
+.gpu,
+.poster,
+.labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.grid {
+  opacity: 0.48;
+  background-image: radial-gradient(
+    circle,
+    var(--sg-trace) 0.65px,
+    transparent 0.95px
+  );
+  background-size: 16px 16px;
+  mask-image: radial-gradient(ellipse at center, #000 35%, transparent 85%);
+}
+.stage::after {
+  content: "";
+  position: absolute;
+  bottom: 6%;
+  right: 4%;
+  width: 28px;
+  height: 5px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--sg-trace) 0 1px,
+    transparent 1px 4px
+  );
+}
+.stage svg,
+.gpu canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.caption {
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+  padding-bottom: 13px;
+  min-height: 76px;
+  box-sizing: border-box;
+}
+.controls {
+  flex-wrap: wrap;
+}
+.tabs {
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+}
+.panel button {
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  line-height: 1.2;
+  letter-spacing: 0;
+  font-size: 0.74rem;
+  font-weight: 550;
+  min-height: 33px;
+  border-radius: 3px;
+}
+.tabs button {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  padding: 5px 9px;
+}
+.tabs button[aria-pressed="true"] {
+  border-color: var(--line);
+  background: color-mix(in srgb, var(--accent) 11%, var(--surface));
+  color: var(--ink);
+}
+.panel button:focus-visible {
+  outline: 2px solid var(--focus, var(--ink));
+  outline-offset: 2px;
+}
+.play {
+  gap: 7px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  padding: 5px 2px;
+}
+.play span {
+  font-size: 0.7em;
+  color: var(--sg-edge);
+}
+.route,
+.summaries {
+  font-size: 0.66rem;
+  line-height: 1.55;
+  margin: 7px 0 0;
+  overflow-wrap: anywhere;
+}
+.summaries p {
+  margin: 0;
+}
+.summaries b {
+  color: var(--ink);
+  font-weight: 550;
+}
+@media (max-width: 480px) {
+  .heading,
+  .caption {
+    padding: 11px 12px;
+  }
+  .tabs button {
+    padding: 5px 6px;
+  }
+  .panel button {
+    font-size: 0.68rem;
+  }
+  .figureId {
+    font-size: 0.56rem;
+  }
+  .controls {
+    gap: 3px;
+  }
+  .stage {
+    min-height: 0;
+  }
+  .summaries,
+  .route {
+    font-size: 0.61rem;
+  }
+}

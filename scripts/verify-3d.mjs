@@ -1,0 +1,91 @@
+import { mkdir } from "node:fs/promises";
+import { chromium } from "playwright-core";
+import { preview } from "vite";
+import assert from "node:assert/strict";
+await mkdir("artifacts",{recursive:true});
+const server=await preview({preview:{host:"127.0.0.1",port:0}});
+const url="http://127.0.0.1:"+server.httpServer.address().port;
+const executablePath=process.env.CHROME_PATH || "C:/Program Files/Google/Chrome/Application/chrome.exe";
+let browser;
+try {
+  browser=await chromium.launch({executablePath,args:["--enable-unsafe-swiftshader"]});
+  for (const width of [390,1440]) {
+    const p=await browser.newPage({viewport:{width,height:900}});
+    const errors=[];
+    p.on("pageerror",err=>errors.push(err.message));
+    p.setDefaultTimeout(12000);
+    await p.goto(url);
+    await p.locator(".skip-intro").click();
+    const portrait=p.locator(".portrait");
+    await portrait.hover();
+    await portrait.click();
+    assert.equal(await portrait.getAttribute("aria-pressed"),"true");
+    await p.locator("h1").first().hover();
+    assert.equal(await p.locator("h1").evaluate(el=>getComputedStyle(el).maskImage),"none");
+    await p.mouse.move(4,4);
+    const fps=await p.evaluate(()=>new Promise(resolve=>{
+      let n=0;
+      const start=performance.now();
+      function tick(t){
+        window.scrollTo(0,70-70*Math.cos((t-start)*.003));
+        n++;
+        if(t-start>=2000)resolve(Math.round(1000*n/(t-start)));
+        else requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }));
+    console.log(width,"scroll FPS",fps);
+    await p.evaluate(()=>scrollTo(0,0));
+    await p.waitForTimeout(900);
+    await p.screenshot({path:"artifacts/hero-"+width+".png"});
+    const badge=p.locator(".pass");
+    await badge.scrollIntoViewIfNeeded();
+    await p.locator(".rig.rendered").waitFor();
+    await badge.press("Enter");
+    assert.equal(await badge.getAttribute("aria-pressed"),"true");
+    await p.waitForTimeout(800);
+    const box=await badge.boundingBox();
+    const x=box.x+box.width/2,y=box.y+box.height/2;
+    await p.mouse.move(x,y);
+    await p.mouse.down();
+    await p.mouse.move(x+28,y-32,{steps:5});
+    await p.waitForTimeout(260);
+    const moved=await badge.boundingBox();
+    assert(moved.y+moved.height/2<y-12,"Badge should follow the pointer");
+    await p.mouse.up();
+    assert.equal(await badge.getAttribute("aria-pressed"),"true");
+    await p.locator(".theme").click();
+    await p.locator(".light").waitFor();
+    await p.waitForTimeout(950);
+    await p.locator("#skills").scrollIntoViewIfNeeded();
+    await p.screenshot({path:"artifacts/skills-"+width+".png"});
+    await p.emulateMedia({reducedMotion:"reduce"});
+    await p.waitForSelector(".model",{state:"detached"});
+    assert.deepEqual(errors,[]);
+    await p.close();
+  }
+  const p=await browser.newPage();
+  await p.addInitScript(()=>{window.WebGL2RenderingContext=undefined});
+  await p.goto(url);
+  await p.locator(".skip-intro").press("Enter");
+  await p.reload();
+  await p.locator(".portrait").waitFor();
+  await p.evaluate(()=>document.fonts.ready);
+  assert.equal(await p.locator(".skip-intro").count(),0);
+  await p.locator(".brand").click();
+  await p.waitForSelector("html.revealing",{timeout:8000});
+  await p.locator(".skip-intro").waitFor({state:"detached",timeout:8000});
+  await p.locator(".brand").click();
+  await p.locator(".skip-intro").click();
+  await p.locator(".pass").scrollIntoViewIfNeeded();
+  await p.waitForTimeout(700);
+  assert.equal(await p.locator(".model").count(),0);
+  await p.locator(".pass").press("Enter");
+  assert.equal(await p.locator(".pass").getAttribute("aria-pressed"),"true");
+  await p.locator(".portrait").press("Enter");
+  assert.equal(await p.locator(".portrait").getAttribute("aria-pressed"),"true");
+  console.log("PASS fallback and session replay");
+} finally {
+  await browser?.close();
+  await new Promise(resolve=>server.httpServer.close(resolve));
+}

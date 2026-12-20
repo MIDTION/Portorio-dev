@@ -1,0 +1,43 @@
+.portfolio {overflow:clip;font-family:"Space Grotesk Variable",system-ui,sans-serif}
+.mast {position:relative;z-index:2}
+.hero {display:grid;grid-template-columns:55% 45%;align-items:center;position:relative;min-height:clamp(650px,89svh,870px)}
+.hero:before {content:"";position:absolute;inset:0 -50vw;pointer-events:none;background:radial-gradient(var(--line) .85px,transparent 1px) center/22px 22px;mask-image:linear-gradient(to left,black 30%,transparent 80%);border-bottom:1px solid var(--line)}
+.identity {position:relative;padding-block:45px}
+.availability {font-size:15px;font-weight:600}
+.led {background:#11bb79;box-shadow:0 0 0 5px #12bb791a}
+.portfolio:not(.light) .hero:before {
+  background:radial-gradient(#5475ac66 .8px,transparent 1px) center/24px 24px,
+    radial-gradient(ellipse 22% 65% at 62% 46%,#1639788a,transparent);
+}
+.portfolio:not(.light) .sleeve {box-shadow:inset 0 0 6px #fff9,0 22px 50px #0009}
+.hero h1 {font-size:clamp(55px,7.6vw,110px);letter-spacing:-.085em;line-height:.9;margin:25px 0}
+.hero h2 {color:var(--mint)}
+.hero h2 {font-size:clamp(19px,2.05vw,30px);letter-spacing:0;margin:0 0 12px}
+.bio {max-width:48ch;text-wrap:pretty;font-size:clamp(15px,1.25vw,18px)}
+.actions {gap:12px;margin-top:32px}
+.actions a {padding:13px 22px;border-radius:10px;text-decoration:none;font-weight:650}
+.actions a:hover {transform:translateY(-2px)}
+.actions .secondary {border:1px solid var(--line);background:var(--panel)}
+.lightfield { position:fixed; inset:0; width:100%;height:100%;pointer-events:none;z-index:4 }
+.skip-intro {position:fixed;z-index:6;right:5vw;bottom:6vh;background:#07172d;color:#d9edff;border:1px solid #557297;border-radius:30px;padding:10px 22px}
+
+.portrait {transition:opacity .24s ease-out}
+:is(.forming,.holding,.bursting) .portrait {transition:none}
+
+.lightfield.sky {z-index:0}
+.portfolio main, .portfolio footer {position:relative;z-index:1}
+.portfolio .skip-intro {min-height:44px}
+
+@media (prefers-reduced-motion: no-preference) {
+  
+  .revealing .mast {animation: enter-header .55s ease-out both}
+  .revealing .identity > * {animation: enter-hero .42s cubic-bezier(.2,.7,.2,1) both}
+  .revealing .identity h1 {animation-delay:.09s}
+  .revealing .identity h2 {animation-delay:.17s}
+  .revealing .bio {animation-delay:.25s}
+  .revealing .actions {animation-delay:.33s}
+  .revealing .portrait {animation: enter-portrait .88s .14s ease-out both}
+}
+@keyframes enter-header {from {opacity:0;transform:translateY(-18px)}}
+@keyframes enter-hero {from {transform:translateY(18px)}}
+@keyframes enter-portrait {from {transform:translateY(-38px)}}
