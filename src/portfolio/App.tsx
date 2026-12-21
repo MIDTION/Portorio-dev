@@ -306,7 +306,7 @@ export default function App() {
         </section>
         <section className="detail" id="resume">
           <figure className="resume-photo">
-            <img src="/images/aniwat-resume.webp" alt="Aniwat Yakham in a white shirt" width="1076" height="1461" loading="lazy"/>
+            <img src="/images/aniwat.webp" alt="Aniwat Yakham in a navy engineering workshop shirt" width="627" height="855" loading="lazy"/>
             <figcaption>Aniwat Yakham</figcaption>
           </figure>
           <div><p className="mono">RESUME</p><h2>Developer resume</h2><p>Frontend &amp; Full-Stack Developer</p></div>
