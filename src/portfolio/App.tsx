@@ -329,7 +329,6 @@ export default function App() {
           <div className="contact-links">
             <a href="tel:+66987294984"><small>Phone</small>098 729 4984</a>
             <a href="mailto:anwat251987@gmail.com"><small>Personal email</small>anwat251987@gmail.com</a>
-            <a href="mailto:67200305@kmitl.ac.th"><small>University email</small>67200305@kmitl.ac.th</a>
           </div>
           <div className="social-links">
             <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/aniwat-yakham">LinkedIn ↗</a>
