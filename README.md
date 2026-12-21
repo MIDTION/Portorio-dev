@@ -33,6 +33,8 @@ node scripts/verify-3d.mjs
 node scripts/check-reveal.mjs
 ```
 
+The smoke test checks navigation, core skill ordering, filters, external links, case studies, keyboard gallery controls, focus restoration and the résumé download. Core Skills opens with React, Next.js, TypeScript and JavaScript. The remaining filters cover Styling & Design, Backend & API, Tools & Deployment and Additional Skills.
+
 The review script exercises nine widths and both themes with reduced motion for reproducibility, then checks modal keyboard navigation, swipe, PDF links and downloads. Images are written to `artifacts/review/`. The 3D script checks normal motion, WebGL, drag, flip, fallback and replay. The reveal script samples frame intervals. These are laboratory checks, not field measurements.
 
 ## Structure
@@ -51,7 +53,7 @@ The review script exercises nine widths and both themes with reduced motion for 
 
 1. Add a typed entry to `entries` in `src/portfolio/projects.data.ts`. Use a unique, stable lowercase ID and verified facts. Set `shots: []` to show only the project details. Keep IDs used by Skills links stable.
 2. Store full-size WebP images in `public/projects/<slug>/`. For `calendar.webp`, supply `calendar-thumb.webp` (165 px wide) and `calendar-preview.webp` (740 px wide for originals wider than 740 px). Preserve aspect ratios. Use `shot("badminton/calendar", 1000, 762, "Description of the view")`. The preview uses the original for smaller screens captured at 740 px or less. Restart Vite after adding assets so the file list refreshes. See [asset checklist](PORTFOLIO_ASSETS.md).
-3. Add the optional `demo` property only for a verified public deployment. Remove that property to hide Live Demo. Use `prototype` for a Figma link. Prototype images must be identified as such.
+3. Add the optional `demo` property only for a verified public deployment. Remove that property to hide Live Demo. Use `prototype` for a Figma link. Set the fifth argument of each shot to its visible label. VocabEng shows the deployed sign-in page, the sample lesson map and the original Figma listening design in that order. The optional demoHint appears below the links in both views.
 4. When the owner approves a future résumé, place that exact PDF at `public/Aniwat-Yakham-Resume.pdf`. Rebuild and compare the source, preview and downloaded file hashes. Both Download Resume links and View PDF use the same path.
 5. The first visit in each tab plays the intro. Use Skip intro, Escape, Tab or scroll to bypass it. Activate the logo at the top to replay.
 

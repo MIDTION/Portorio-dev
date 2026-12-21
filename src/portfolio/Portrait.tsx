@@ -7,7 +7,7 @@ function reset(event: PointerEvent<HTMLButtonElement>) {
 
 export function Portrait() {
   const [locked, setLocked] = useState(false);
-  return <button className="portrait" type="button" aria-label="Lock graphite portrait" aria-pressed={locked}
+  return <button className="portrait" type="button" aria-description="Toggle the graphite effect on Aniwat Yakham’s portrait" aria-pressed={locked}
     onClick={()=>setLocked(!locked)}
     onPointerLeave={reset}
     onPointerCancel={reset}
@@ -27,17 +27,17 @@ export function Portrait() {
     }}>
     <svg width="0" height="0" aria-hidden="true">
       <clipPath id="silhouette" clipPathUnits="objectBoundingBox">
-        <path transform="scale(0.001594896 0.001169591)" d="
-          M102 855 L106 827 Q99 823 94 801 Q90 790 78 783
-          Q45 769 42 760 L28 731 Q18 675 12 603 Q5 538 26 469
-          L53 447 Q77 417 98 417 L143 394 L177 370 L191 338
-          L183 294 Q198 298 209 314 Q213 304 226 303 L225 286
-          Q215 265 211 245 Q190 251 186 225 Q168 171 183 164
-          Q153 104 185 57 Q201 24 231 18 Q292 -13 365 13
-          Q407 27 424 73 Q438 103 420 156 Q431 156 423 197
-          L415 235 Q414 240 409 240 Q403 275 379 301 L375 337
-          L415 384 Q469 402 505 429 L523 458 Q546 472 568 542
-          L627 692 L627 855 Z"/>
+        <path transform="scale(0.00454545 0.00334448)" clipRule="evenodd" d="
+          M61 299 L31 251 L26 252 L22 246 L23 243 L19 238 L21 235
+          L18 229 L20 221 L18 218 L21 211 L22 201 L24 193
+          Q20 183 25 176 L28 163 Q29 138 43 130 L57 122 L81 107
+          L87 93 L91 93 L91 75 Q89 71 86 73 Q79 69 79 54
+          L81 52 Q70 31 86 17 Q90 10 102 9 Q118 1 133 12
+          Q154 25 146 51 L144 61 Q144 82 132 94 L132 103
+          L139 109 L144 118 Q167 131 172 140 Q180 167 178 196
+          L181 218 L179 221 L184 225 L183 230 L187 239 L185 242
+          L189 254 L185 256 L191 299 Z
+          M59 217 L72 245 L64 260 L58 246 Q61 241 58 238 L54 230 L53 224 Z"/>
       </clipPath>
       <filter id="graphite" colorInterpolationFilters="sRGB">
         <feColorMatrix type="saturate" values="0" result="gray"/>
@@ -46,8 +46,8 @@ export function Portrait() {
       </filter>
     </svg>
     <span className="rim"><span className="cutout">
-      <img width="627" height="855" fetchPriority="high" src="/images/aniwat.webp" alt="Aniwat Yakham" draggable="false"/>
-      <img width="627" height="855" className="graphite" src="/images/aniwat.webp" alt="" draggable="false"/>
+      <img width="1076" height="1461" fetchPriority="high" src="/images/aniwat-resume.webp" alt="Aniwat Yakham" draggable="false"/>
+      <img width="1076" height="1461" className="graphite" src="/images/aniwat-resume.webp" alt="" draggable="false"/>
     </span></span>
     <span>AY / 01 <span>Portrait</span></span>
     <span>{locked?"Graphite locked":"Sketch reveal"}<span>{locked?"Unlock −":"Lock +"}</span></span>

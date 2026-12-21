@@ -6,12 +6,12 @@ The three project galleries have eight real images. All paths below are relative
 | --- | --- | --- |
 | Badminton | `calendar.webp`, `booking.webp`, `qr-checkin.webp` | Calendar, slot selection and camera permission screens in the Book-a-Badminton project report |
 | Security Door Lock | `dashboard.webp`, `statistics.webp` | Dashboard capture and the upper statistics panels from the SDL report. The lower identity records were excluded. |
-| VocabEng | `learning-map.webp`, `exercises.webp`, `listening.webp` | Desktop frames from the VocabEng Exit Exam Berry design export. These are explicitly marked as prototypes. |
+| VocabEng | `home.webp`, `map.webp`, `listening.webp` | Deployed sign-in and demo lesson map, followed by the Figma listening design. |
 
 ## Optional additions
 
 - [ ] `security-door/access-logs.webp` — provide a screenshot from a test environment with no real names, IDs, RFID values or camera images. The available log screenshots contain identifiable data.
-- [ ] `vocabeng/home.webp` — a signed-out capture of the current public landing page or a learning dashboard with no account information. Keep deployed screens distinct from Figma designs.
+- [x] `vocabeng/home.webp` — a signed-out capture of the current public landing page or a learning dashboard with no account information. Keep deployed screens distinct from Figma designs.
 - [ ] Optional badminton confirmation screen with a nonfunctional example code if a post-scan view is desired. The existing screenshot shows the scanner, not a successful check-in.
 - [ ] Confirm the wording of the three “Lessons learned” paragraphs. They summarize the supplied implementation details.
 

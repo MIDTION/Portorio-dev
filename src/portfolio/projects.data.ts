@@ -5,6 +5,7 @@ export type Screenshot = {
   width: number;
   height: number;
   alt: string;
+  label: string;
 };
 
 export type Project = {
@@ -12,7 +13,7 @@ export type Project = {
   title: string;
   role: string;
   date: string;
-  status: "Completed" | "In Development";
+  status: "Completed" | "Live demo";
   stack: string[];
   summary: string;
   problem: string;
@@ -24,16 +25,17 @@ export type Project = {
   github: string;
   prototype?: string;
   demo?: string;
+  demoHint?: string;
   shots: Screenshot[];
 };
 
-function shot(path: string, width: number, height: number, alt: string): Screenshot {
+function shot(path: string, width: number, height: number, alt: string, label = "Interface"): Screenshot {
   const base = "/projects/" + path;
   return {
     src: base + ".webp",
     preview: base + (width > 740 ? "-preview" : "") + ".webp",
     thumb: base + "-thumb.webp",
-    width, height, alt,
+    width, height, alt, label,
   };
 }
 
@@ -84,22 +86,23 @@ const entries: Project[] = [
     title: "VocabEng",
     role: "Frontend Developer & Project Lead",
     date: "Dec 2026 – Present",
-    status: "In Development",
+    status: "Live demo",
     stack: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Figma", "Blender", "Vercel"],
-    summary: "I lead a two-person team building an English exam preparation app. We’re developing a learning map that helps students start lessons and resume practice.",
+    summary: "I lead a two-person team building an English exam prep app. Try the live demo to explore the Campus life lesson map and start a grammar exercise.",
     problem: "Students preparing for their English exit exam need a clear next step when they return to practice.",
     responsibilities: "I plan and assign tasks, track progress, build the frontend and manage Vercel deployments through GitHub.",
-    features: ["Designed a 23-frame Figma prototype and created a 3D mascot in Blender", "In progress — React learning map and lesson progression", "Prototype — grammar and listening exercises"],
+    features: ["Live demo — sign in without credentials, choose a lesson and track unit progress using sample data.", "Figma prototype — the original listening question layout from our 23-frame design.", "Planned lessons — Past simple and Short talks."],
     challenge: "The learning path needs to show completed lessons and make unfinished work easy to find.",
-    solution: "I designed lesson flows in Figma and am building a React map with distinct lesson states and a way to resume practice.",
+    solution: "I translated our Figma flow into a React map that highlights the recommended lesson and separates available lessons from planned ones.",
     lesson: "Designing the journey across screens makes it easier to identify which progress states the frontend needs to represent.",
     github: "https://github.com/MIDTION/Software_Studio-VocabEng",
+    demoHint: "Select “Demo Login” on the sign-in page to explore the application.",
     demo: "https://vocabeng-eight.vercel.app/",
     prototype: "https://www.figma.com/proto/hfe279wzdWK4DYPeFSupbs/VocabEng?node-id=2-2",
     shots: [
-      shot("vocabeng/learning-map", 1280, 880, "Figma prototype of the Campus life learning map with a completed lesson and next step"),
-      shot("vocabeng/exercises", 1280, 880, "Figma prototype of a multiple-choice grammar exercise"),
-      shot("vocabeng/listening", 1280, 880, "Figma prototype of a listening question with audio controls"),
+      shot("vocabeng/home", 1280, 880, "VocabEng sign-in page with a sample login option", "Live website"),
+      shot("vocabeng/map", 1280, 880, "Campus life lesson map with Present simple selected and unit progress", "Live lesson map"),
+      shot("vocabeng/listening", 1280, 880, "Figma prototype of a listening question with audio controls", "Figma design"),
     ],
   },
 ];

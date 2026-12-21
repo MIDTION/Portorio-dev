@@ -15,7 +15,7 @@ export function Modal({ label, close, children, large = false }: {
     };
   }, []);
   return <dialog ref={dialog} className={large ? "viewer" : "study"} aria-label={label}
-    onCancel={event => { event.preventDefault(); close(); }}
+    onCancel={event => { event.stopPropagation(); event.preventDefault(); close(); }}
     onClick={event => { if (event.target === dialog.current) close(); }}>
     <div className="modal-inner">
       <button type="button" className="close-modal" aria-label={"Close " + label} onClick={close}>×</button>
@@ -107,7 +107,7 @@ export function ProjectGallery({ project }: {project: Project}) {
   return <div className="gallery" role="group" aria-label={title}>
     <Slides {...props} enlarge={() => setOpen(true)} />
     <div className="gallery-caption">
-      <span>{project.prototype ? "Figma prototype" : "Interface"}</span>
+      <span>{shots[current].label}</span>
       <button type="button" onClick={() => setOpen(true)}>View Screenshots ↗</button>
     </div>
     {open && <Modal large label={title} close={() => setOpen(false)}>

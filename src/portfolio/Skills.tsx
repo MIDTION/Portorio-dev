@@ -8,21 +8,24 @@ import {
 
 type Item = [string, string, {path:string} | string, string?];
 const groups:Record<string,Item[]> = {
-  Frontend:[
+  "Core Skills":[
     ["React","Reusable dashboard components and interactive lesson maps.",siReact,"Security Door Lock"],
     ["Next.js","Responsive booking pages and date selection.",siNextdotjs,"Badminton Court Booking"],
     ["TypeScript","Typed components and data for the booking calendar.",siTypescript,"Badminton Court Booking"],
     ["JavaScript","Browser events, state and asynchronous requests.",siJavascript],
+  ],
+  "Styling & Design":[
     ["Tailwind CSS","Responsive styling for booking screens.",siTailwindcss,"Badminton Court Booking"],
     ["HTML5","Semantic structure, links and form controls.",siHtml5],
     ["CSS","Typography, motion and layout.",siCss],
     ["shadcn/ui","Composable interface controls for the booking flow.",siShadcnui,"Badminton Court Booking"],
     ["CSS Grid Layout","Two-dimensional layouts for cards and content.","▦"],
     ["CSS Flexbox","Alignment and spacing for navigation and controls.","▥"],
-    ["Front-End Development","Building interfaces from a design through to API integration.","</>","VocabEng"],
-    ["Web Development","Connecting browser interfaces with web services.","WWW"]
+    ["Figma","Lesson paths in a 23-frame team prototype.",siFigma,"VocabEng"],
+    ["User Experience Design","Designing how students start and resume lessons.","UX","VocabEng"],
+    ["Responsive Web Design","Adapting layouts to different screen sizes.","↔"]
   ],
-  "Backend & Data":[
+  "Backend & API":[
     ["Node.js","Server-side JavaScript and development tooling.",siNodedotjs],
     ["Socket.IO","Live RFID activity and connection status.",siSocketdotio,"Security Door Lock"],
     ["REST APIs","Court availability, loading states and request errors.","API","Badminton Court Booking"],
@@ -33,13 +36,7 @@ const groups:Record<string,Item[]> = {
     ["PostgreSQL","Relational schemas and structured data.",siPostgresql],
     ["Axios","Fetching available slots from the booking API.",siAxios,"Badminton Court Booking"]
   ],
-  "Design & UX":[
-    ["Figma","Lesson paths in a 23-frame team prototype.",siFigma,"VocabEng"],
-    ["User Experience Design","Designing how students start and resume lessons.","UX","VocabEng"],
-    ["Responsive Web Design","Adapting layouts to different screen sizes.","↔"],
-    ["Blender","Creating a 3D mascot for English learners.",siBlender,"VocabEng"]
-  ],
-  "Tools & Delivery":[
+  "Tools & Deployment":[
     ["Git","Tracking changes and working with branches.",siGit],
     ["GitHub","Team development and deployment workflows.",siGithub,"VocabEng"],
     ["Docker","Containerized development environments.",siDocker],
@@ -48,7 +45,8 @@ const groups:Record<string,Item[]> = {
     ["Visual Studio Code","Editing, navigating and debugging code.","VS"],
     ["Software Project Management","Coordinating development tasks across the team.","PM","VocabEng"]
   ],
-  "Systems & IoT":[
+  "Additional Skills":[
+    ["Blender","Creating a 3D mascot for English learners.",siBlender,"VocabEng"],
     ["Network Administration","Network configuration and maintenance.","NET"],
     ["Network Design","Planning connections between devices.","⌘"],
     ["Networking","Communication between hosts and services.","IP"],
@@ -58,20 +56,20 @@ const groups:Record<string,Item[]> = {
   ]
 };
 const all=Object.values(groups).flat();
-const core=all.filter(([name])=>["React","Next.js","TypeScript","Tailwind CSS","Socket.IO","REST APIs","Figma","GitHub","Vercel"].includes(name));
-const filters={"Core stack":core,...groups,"All skills":all};
+const core=groups["Core Skills"];
+const filters:Record<string,Item[]>={...groups,"All skills":all};
 function Mark({item:[name,,icon]}:{item:Item}){
   return typeof icon==="string"?<b aria-hidden="true">{icon}</b>:
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><title>{name}</title><path d={icon.path}/></svg>;
 }
 
 export function Skills(){
-  const [filter,setFilter]=useState("Core stack");
+  const [filter,setFilter]=useState("Core Skills");
   const [selected,select]=useState<Item>(core[0]);
   const [paused,pause]=useState(false);
   const dialog=useRef<HTMLDialogElement>(null);
   const icons=all.filter(item=>typeof item[2]!=="string");
-  const rows:Item[]=filters[filter as keyof typeof filters];
+  const rows:Item[]=filters[filter];
   return <section id="skills" className="section-head">
     <div className="ticker">
       <div className="ribbon" aria-hidden="true" data-paused={paused}>

@@ -57,13 +57,50 @@ try {
       await p.waitForURL(`**/#${id}`);
       assert(await p.locator("#" + id).evaluate(el => el.getBoundingClientRect().top < innerHeight));
     }
-    await p.getByRole("button",{name:/All skills/}).click();
-    assert.equal(await p.locator(".tool").count(),38);
+    const names = p.locator(".tool strong");
+    assert.deepEqual(await names.allTextContents(), ["React","Next.js","TypeScript","JavaScript"]);
+    const categories = new Set();
+    for (const filter of await p.locator(".filters button").all()) {
+      await filter.click();
+      const visible = await names.allTextContents();
+      assert(visible.length > 0);
+      assert.equal(visible.length, Number(await filter.locator("small").innerText()));
+      if ((await filter.innerText()).includes("All skills")) {
+        assert.deepEqual(visible, [...categories]);
+      } else {
+        visible.forEach(name => categories.add(name));
+      }
+    }
     await p.getByRole("button",{name:/Socket\.IO/}).click();
     await p.locator("#skills dialog a").click();
     await p.waitForURL("**/#security");
-    await p.getByRole("button",{name:/Systems & IoT/}).click();
-    assert.equal(await p.locator(".tool").count(),6);
+    await p.getByRole("button",{name:/Additional Skills/}).click();
+    assert((await names.allTextContents()).includes("Blender"));
+    for (const link of await p.locator('.project-links a').all()) {
+      assert.equal(new URL(await link.getAttribute("href")).protocol, "https:");
+      assert.equal(await link.getAttribute("target"), "_blank");
+      assert.match(await link.getAttribute("rel"), /\bnoopener\b/);
+    }
+    const project = p.locator("#vocabeng");
+    assert.equal(await project.getByRole("link",{name:/Live Demo/}).getAttribute("href"),
+      "https://vocabeng-eight.vercel.app/");
+    const opener = project.getByText("View Case Study");
+    await opener.click();
+    const study = p.getByRole("dialog",{name:"VocabEng case study"});
+    await study.getByText(/Select .*Demo Login/).waitFor();
+    const expand = study.getByText(/View Screenshots/);
+    await expand.click();
+    const viewer = p.locator("dialog.viewer");
+    for (const [key,file] of [["ArrowRight","map"],["ArrowRight","listening"],["ArrowLeft","map"]]) {
+      await p.keyboard.press(key);
+      await viewer.locator(`.shot img[src$="/${file}.webp"]`).evaluate(img => img.decode());
+    }
+    await p.keyboard.press("Escape");
+    await viewer.waitFor({state:"hidden"});
+    assert(await expand.evaluate(el => el === document.activeElement));
+    await study.locator(".close-modal").click();
+    await study.waitFor({state:"hidden"});
+    assert(await opener.evaluate(el => el === document.activeElement));
     assert.equal(await p.locator("#projects article").count(), 3);
     const [resume] = await Promise.all([
       p.waitForEvent("download"),

@@ -110,7 +110,7 @@ dialog::backdrop {background:#03070eb5;backdrop-filter:blur(5px)}
   touch-action:pan-y pinch-zoom;
 }
 .portrait .rim {
-  position:absolute;bottom:-1%;width:92%;left:8%;aspect-ratio:627/855;
+  position:absolute;bottom:-1%;width:92%;left:4%;aspect-ratio:1076/1461;
   filter:drop-shadow(-1px 0 1px #b8faff) drop-shadow(2px 0 3px #238eff) drop-shadow(0 0 15px #168dff73);
   pointer-events:none;
 }

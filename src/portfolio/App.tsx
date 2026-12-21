@@ -297,7 +297,7 @@ export default function App() {
                 <h3>{title}</h3>
                 <p>{description}</p>
                 <a href={`/certificates/${id}.pdf`} target="_blank" rel="noopener"
-                  aria-label={`View ${id.toUpperCase()} certificate (PDF, opens in a new tab)`}>
+                  aria-label={`View certificate for ${id.toUpperCase()} (PDF, opens in a new tab)`}>
                   View certificate <span aria-hidden="true">↗</span>
                 </a>
               </article>

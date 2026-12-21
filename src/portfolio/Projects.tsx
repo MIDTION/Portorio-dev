@@ -9,12 +9,15 @@ function Stack({ project }: { project: Project }) {
 }
 
 function Links({ project, study }: { project: Project; study?: () => void }) {
-  return <div className="project-links">
+  return <>
+  <div className="project-links">
     {project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer">Live Demo ↗</a>}
     <a href={project.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     {project.prototype && <a href={project.prototype} target="_blank" rel="noopener noreferrer">Figma Prototype ↗</a>}
     {study && <button type="button" onClick={study}>View Case Study</button>}
-  </div>;
+  </div>
+  {project.demo && project.demoHint && <p>{project.demoHint}</p>}
+  </>;
 }
 
 function CaseStudy({ project, close }: {project: Project; close: () => void}) {
