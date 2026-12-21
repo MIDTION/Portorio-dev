@@ -5,6 +5,14 @@ function reset(event: PointerEvent<HTMLButtonElement>) {
     event.currentTarget.style.removeProperty(key);
 }
 
+const portrait = {
+  src: "/images/aniwat-resume.webp",
+  srcSet: "/images/aniwat-540.webp 540w, /images/aniwat-780.webp 780w, /images/aniwat-resume.webp 1076w",
+  sizes: "(max-width: 480px) 65vw, (max-width: 760px) 295px, 359px",
+  width: 1076,
+  height: 1461,
+};
+
 export function Portrait() {
   const [locked, setLocked] = useState(false);
   return <button className="portrait" type="button" aria-description="Toggle the graphite effect on Aniwat Yakham’s portrait" aria-pressed={locked}
@@ -46,8 +54,8 @@ export function Portrait() {
       </filter>
     </svg>
     <span className="rim"><span className="cutout">
-      <img width="1076" height="1461" fetchPriority="high" src="/images/aniwat-resume.webp" alt="Aniwat Yakham" draggable="false"/>
-      <img width="1076" height="1461" className="graphite" src="/images/aniwat-resume.webp" alt="" draggable="false"/>
+      <img {...portrait} fetchPriority="high" alt="Aniwat Yakham" draggable="false"/>
+      <img {...portrait} className="graphite" alt="" draggable="false"/>
     </span></span>
     <span>AY / 01 <span>Portrait</span></span>
     <span>{locked?"Graphite locked":"Sketch reveal"}<span>{locked?"Unlock −":"Lock +"}</span></span>

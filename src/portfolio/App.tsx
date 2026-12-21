@@ -3,7 +3,7 @@ import { Portrait } from "./Portrait";
 import { Pass } from "./Pass";
 import { Skills } from "./Skills";
 import { flushSync } from "react-dom";
-import { useLayoutEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Projects } from "./Projects";
 
 function Trace() {
@@ -33,7 +33,7 @@ export default function App() {
   useLayoutEffect(() => {
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", light ? "#fafaf8" : "#090b10");
   }, [light]);
-  useLayoutEffect(() => {
+  useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: no-preference)");
     function setup() {
       if (!media.matches) return;
@@ -232,10 +232,10 @@ export default function App() {
           <p>2024 – 2028 (expected) · Third year · GPA 3.54 / 4.00</p>
           <p>Thai (native) · English (B1, University English Proficiency Assessment)</p>
           </div>
-          <Pass />
+          <Suspense fallback={null}><Pass /></Suspense>
         </section>
-        <Projects />
-        <Skills />
+        <Suspense fallback={null}><Projects /></Suspense>
+        <Suspense fallback={null}><Skills /></Suspense>
         <Trace />
         <section id="experience" aria-label="Experience">
           <div className="detail">

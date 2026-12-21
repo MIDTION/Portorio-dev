@@ -2,8 +2,13 @@ import {ink} from "./Ink";
 
 export function atmosphere(c:CanvasRenderingContext2D) {
   const sections=Array.from(document.querySelectorAll<HTMLElement>("main > section"));
+  const visible = new Set<Element>();
   const visibility=new IntersectionObserver(entries=>{
-    for(const entry of entries)entry.target.classList.toggle("in-view",entry.isIntersecting);
+    for(const entry of entries){
+      entry.target.classList.toggle("in-view",entry.isIntersecting);
+      if(entry.isIntersecting)visible.add(entry.target);
+      else visible.delete(entry.target);
+    }
   });
   sections.forEach(section=>visibility.observe(section));
   let fluid: ReturnType<typeof ink> | undefined;
@@ -50,6 +55,7 @@ export function atmosphere(c:CanvasRenderingContext2D) {
       c.fillRect(x+p.dx,y+p.dy,.7+z*1.6,1+z*(1.3+Math.min(10,velocity*2)));
     }
     for(const section of sections){
+      if(!visible.has(section))continue;
       const {top,bottom,height}=section.getBoundingClientRect();
       if(bottom<=0||top>=h)continue;
       const id=section.id;

@@ -112,7 +112,7 @@ export function Lights() {
         ctx!.fillRect(0,0,w,h);
       }
       const field=ctx!;
-      stars.clearRect(0,0,w,h);
+
       for(const p of dust){
         field.globalAlpha=.16+.46*p.z;
         field.fillStyle=light?"#3970cf":palette[Math.floor(p.z*3)];
@@ -159,12 +159,19 @@ export function Lights() {
     }
     let seen=false;
     try {seen=sessionStorage.getItem("portfolio.intro")==="seen";} catch {}
-    reset();
-    queueMicrotask(()=>{if(active && !document.hidden && !seen && !scrollY && (!location.hash || location.hash==="#intro"))begin()});
+    // Allocate full-size buffers once, including on first visits with an intro.
+    queueMicrotask(()=>{
+      if(!active)return;
+      if(!motion.matches && !document.hidden && !seen && !scrollY && (!location.hash || location.hash==="#intro")){
+        begin();
+        frame=requestAnimationFrame(paint);
+      }else reset();
+    });
     function begin(){
       if(motion.matches)return;
       start=performance.now();
       playing=true;
+      // Resizing the star canvas clears it for the entire intro.
       measure();
       try {sessionStorage.setItem("portfolio.intro","seen");} catch {}
       setIntro(true);

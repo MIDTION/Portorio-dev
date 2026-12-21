@@ -19,6 +19,7 @@ export function LogoPit(){
       for(const p of balls)p.el.style.transform="translate3d("+(p.x-r)+"px,"+(p.y-r)+"px,0)";
     }
     function layout(){
+      if(!visible)return;
       width=pit.clientWidth;height=pit.clientHeight;r=balls[0].el.offsetWidth/2;
       const cols=width<620?5:10;
       balls.forEach((p,i)=>{
@@ -72,7 +73,10 @@ export function LogoPit(){
     }
     const observer=new IntersectionObserver(([entry])=>{
       visible=entry.isIntersecting;
-      if(visible)wake();
+      if(visible){
+        if(width!==pit.clientWidth || height!==pit.clientHeight)layout();
+        else wake();
+      }
     });
     observer.observe(pit);
     document.addEventListener("visibilitychange",wake);

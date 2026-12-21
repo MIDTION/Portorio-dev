@@ -68,6 +68,7 @@ export function Pass() {
     phase.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
     const visibility=new IntersectionObserver(([entry])=>{
       visible=entry.isIntersecting;
+      if(visible && !sim)draw();
       prepare();
     });
     visibility.observe(stage);
@@ -209,16 +210,14 @@ export function Pass() {
     }
     card.onpointerleave=()=>{tilt=0;wake()};
     card.onpointerenter=e=>{wake();tilt=e.pointerType==="mouse" ? .09 : 0};
-    const observer = new ResizeObserver(draw);
+    const observer = new ResizeObserver(()=>{if(visible)draw()});
     observer.observe(stage);
     window.addEventListener("scroll", swingOnScroll, { passive: true });
     card.onpointerdown=down;
     card.onpointermove=move;
     card.onpointerup=card.onpointercancel=card.onlostpointercapture=release;
     
-    last=performance.now();
-    settle(last);
-    document.fonts.ready.then(()=>requestAnimationFrame(()=>{if(running)prepare()}));
+
     return () => {
       reduced.removeEventListener("change",change);
       running=false;
