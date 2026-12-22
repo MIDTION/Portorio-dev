@@ -30,7 +30,7 @@ try {
     await p.getByRole("heading", { name: /Aniwat\s*Yakham/i }).waitFor();
     await p.locator(".portrait img:first-of-type").evaluate((i) => i.decode());
     assert.equal(await p.locator(".theme").getAttribute("aria-pressed"), "false");
-    await p.getByText("Available for Internship · May – Nov 2027").waitFor();
+    await p.getByText("Available for Internship · May 1 – Nov 1, 2027").waitFor();
     await p.getByRole("heading", { name: "Frontend & Full-Stack Developer" }).waitFor();
     assert.equal(await p.locator("html").getAttribute("lang"), "en");
     assert.doesNotMatch(await p.content(), /[\u0E00-\u0E7F]/);
@@ -58,7 +58,7 @@ try {
       assert(await p.locator("#" + id).evaluate(el => el.getBoundingClientRect().top < innerHeight));
     }
     const names = p.locator(".tool strong");
-    assert.deepEqual(await names.allTextContents(), ["React","Next.js","TypeScript","JavaScript"]);
+    assert.deepEqual(await names.allTextContents(), ["React","Next.js","TypeScript","FastAPI"]);
     const categories = new Set();
     for (const filter of await p.locator(".filters button").all()) {
       await filter.click();
@@ -67,15 +67,15 @@ try {
       assert.equal(visible.length, Number(await filter.locator("small").innerText()));
       if ((await filter.innerText()).includes("All skills")) {
         assert.deepEqual(visible, [...categories]);
-      } else {
+      } else if (!(await filter.innerText()).includes("Core Skills")) {
         visible.forEach(name => categories.add(name));
       }
     }
-    await p.getByRole("button",{name:/Socket\.IO/}).click();
+    await p.locator(".tool").filter({hasText:/FastAPI/}).click();
     await p.locator("#skills dialog a").click();
-    await p.waitForURL("**/#security");
-    await p.getByRole("button",{name:/Additional Skills/}).click();
-    assert((await names.allTextContents()).includes("Blender"));
+    await p.waitForURL("**/#door");
+    await p.getByRole("button",{name:/^Tools/}).click();
+    assert((await names.allTextContents()).includes("Vercel"));
     for (const link of await p.locator('.project-links a').all()) {
       assert.equal(new URL(await link.getAttribute("href")).protocol, "https:");
       assert.equal(await link.getAttribute("target"), "_blank");
@@ -106,7 +106,7 @@ try {
       p.waitForEvent("download"),
       p.locator("#resume a[download]").click(),
     ]);
-    assert.equal(resume.suggestedFilename(), "Aniwat-Yakham-Resume.pdf");
+    assert.equal(resume.suggestedFilename(), "Aniwat-Yakham-Full-Stack-Resume.pdf");
     assert.equal(await resume.failure(), null);
     assert.deepEqual(errors, []);
     console.log(

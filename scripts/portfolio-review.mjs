@@ -99,13 +99,13 @@ try {
     }
     console.log("Gallery, gestures and dialogs",width);
   }
-  const original=await readFile("public/Aniwat-Yakham-Resume.pdf");
+  const original=await readFile("public/Aniwat-Yakham-Full-Stack-Resume.pdf");
   for(const link of await p.locator("a[download]").all()){
     const [download]=await Promise.all([p.waitForEvent("download"),link.click()]);
     assert((await readFile(await download.path())).equals(original));
   }
   const [popup]=await Promise.all([p.waitForEvent("popup"),p.locator('#resume a[target]').click()]);
-  await popup.waitForURL("**/Aniwat-Yakham-Resume.pdf");
+  await popup.waitForURL("**/Aniwat-Yakham-Full-Stack-Resume.pdf");
   await popup.close();
   for(const url of await p.locator('a[href$=".pdf"]').evaluateAll(links=>Array.from(new Set(links.map(l=>l.href))))){
     const res=await p.request.get(url);

@@ -1,63 +1,37 @@
 import { LogoPit } from "./LogoPit";
 import { useRef, useState } from "react";
-import {
-  siReact, siNextdotjs, siJavascript, siTypescript, siNodedotjs, siTailwindcss, siHtml5,
-  siCss, siShadcnui, siSocketdotio, siPython, siFastapi, siGit, siGithub, siMysql,
-  siPostgresql, siDocker, siVercel, siLinux, siFigma, siCplusplus, siBlender, siAxios
-} from "simple-icons";
+import { siJavascript, siTypescript, siPython, siReact, siNextdotjs, siTailwindcss, siNodedotjs, siFastapi, siPostgresql, siMysql, siGit, siDocker, siFigma, siVercel } from "simple-icons";
 
 type Item = [string, string, {path:string} | string, string?];
 const groups:Record<string,Item[]> = {
-  "Core Skills":[
-    ["React","Reusable dashboard components and interactive lesson maps.",siReact,"Security Door Lock"],
-    ["Next.js","Responsive booking pages and date selection.",siNextdotjs,"Badminton Court Booking"],
-    ["TypeScript","Typed components and data for the booking calendar.",siTypescript,"Badminton Court Booking"],
+  "Languages":[
     ["JavaScript","Browser events, state and asynchronous requests.",siJavascript],
-  ],
-  "Styling & Design":[
-    ["Tailwind CSS","Responsive styling for booking screens.",siTailwindcss,"Badminton Court Booking"],
-    ["HTML5","Semantic structure, links and form controls.",siHtml5],
-    ["CSS","Typography, motion and layout.",siCss],
-    ["shadcn/ui","Composable interface controls for the booking flow.",siShadcnui,"Badminton Court Booking"],
-    ["CSS Grid Layout","Two-dimensional layouts for cards and content.","▦"],
-    ["CSS Flexbox","Alignment and spacing for navigation and controls.","▥"],
-    ["Figma","Lesson paths in a 23-frame team prototype.",siFigma,"VocabEng"],
-    ["User Experience Design","Designing how students start and resume lessons.","UX","VocabEng"],
-    ["Responsive Web Design","Adapting layouts to different screen sizes.","↔"]
-  ],
-  "Backend & API":[
-    ["Node.js","Server-side JavaScript and development tooling.",siNodedotjs],
-    ["Socket.IO","Live RFID activity and connection status.",siSocketdotio,"Security Door Lock"],
-    ["REST APIs","Court availability, loading states and request errors.","API","Badminton Court Booking"],
+    ["TypeScript","Typed components and data for the booking calendar.",siTypescript,"Badminton Court Booking System"],
     ["Python","Writing authentication logic for a door access system.",siPython,"Door Authentication System"],
-    ["FastAPI","Building a Python authentication API for a project involving seven teams.",siFastapi,"Door Authentication System"],
     ["SQL","Relational queries, joins and filtering.","SQL"],
+  ],
+  "Frontend":[
+    ["React","Reusable dashboard components and interactive lesson maps.",siReact,"Security Door Lock"],
+    ["Next.js","Responsive booking pages and date selection.",siNextdotjs,"Badminton Court Booking System"],
+    ["Tailwind CSS","Responsive styling for booking screens.",siTailwindcss,"Badminton Court Booking System"],
+  ],
+  "Backend & Databases":[
+    ["Node.js","Server-side JavaScript and development tooling.",siNodedotjs],
+    ["FastAPI","Building a Python authentication API for a project involving seven teams.",siFastapi,"Door Authentication System"],
+    ["REST APIs","Court availability, loading states and request errors.","API","Badminton Court Booking System"],
+    ["PostgreSQL","Designed and built an individual database for Database Systems coursework.",siPostgresql],
     ["MySQL","Relational data storage and queries.",siMysql],
-    ["PostgreSQL","Relational schemas and structured data.",siPostgresql],
-    ["Axios","Fetching available slots from the booking API.",siAxios,"Badminton Court Booking"]
   ],
-  "Tools & Deployment":[
+  "Tools":[
     ["Git","Tracking changes and working with branches.",siGit],
-    ["GitHub","Team development and deployment workflows.",siGithub,"VocabEng"],
     ["Docker","Containerized development environments.",siDocker],
+    ["Figma","Lesson paths in a 23-frame team prototype.",siFigma,"VocabEng"],
     ["Vercel","Deploying frontend changes from GitHub.",siVercel,"VocabEng"],
-    ["Linux","Command-line tools and operating system fundamentals.",siLinux],
-    ["Visual Studio Code","Editing, navigating and debugging code.","VS"],
-    ["Software Project Management","Coordinating development tasks across the team.","PM","VocabEng"]
   ],
-  "Additional Skills":[
-    ["Blender","Creating a 3D mascot for English learners.",siBlender,"VocabEng"],
-    ["Network Administration","Network configuration and maintenance.","NET"],
-    ["Network Design","Planning connections between devices.","⌘"],
-    ["Networking","Communication between hosts and services.","IP"],
-    ["Network Security","Access control and network protection.","SEC"],
-    ["C++","Programming fundamentals and data structures.",siCplusplus],
-    ["Internet of Things","Displaying events from an RFID access system.","IoT","Security Door Lock"]
-  ]
 };
 const all=Object.values(groups).flat();
-const core=groups["Core Skills"];
-const filters:Record<string,Item[]>={...groups,"All skills":all};
+const core=[groups.Frontend[0],groups.Frontend[1],groups.Languages[1],groups["Backend & Databases"][1]];
+const filters:Record<string,Item[]>={"Core Skills":core,...groups,"All skills":all};
 function Mark({item:[name,,icon]}:{item:Item}){
   return typeof icon==="string"?<b aria-hidden="true">{icon}</b>:
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><title>{name}</title><path d={icon.path}/></svg>;

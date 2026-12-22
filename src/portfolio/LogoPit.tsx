@@ -1,7 +1,7 @@
 import {useEffect,useRef} from "react";
-import {siReact,siNextdotjs,siTypescript,siDocker,siPython,siFigma,siGithub,siTailwindcss,siJavascript,siBlender} from "simple-icons";
+import {siReact,siNextdotjs,siTypescript,siDocker,siPython,siFigma,siGit,siTailwindcss,siJavascript,siFastapi} from "simple-icons";
 
-const logos=[siReact,siNextdotjs,siTypescript,siDocker,siPython,siFigma,siGithub,siTailwindcss,siJavascript,siBlender];
+const logos=[siReact,siNextdotjs,siTypescript,siDocker,siPython,siFigma,siGit,siTailwindcss,siJavascript,siFastapi];
 
 export function LogoPit(){
   const ref=useRef<HTMLDivElement>(null);

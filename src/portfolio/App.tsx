@@ -209,15 +209,15 @@ export default function App() {
       <main className="shell">
         <section id="intro" tabIndex={-1} className="hero">
           <div className="identity">
-            <p className="availability"><span aria-hidden="true" className="led" />Available for Internship · May – Nov 2027</p>
+            <p className="availability"><span aria-hidden="true" className="led" />Available for Internship · May 1 – Nov 1, 2027</p>
             <h1>ANIWAT YAKHAM</h1>
             <h2>Frontend &amp; Full-Stack Developer</h2>
-            <p className="bio">Hi, I’m Pooh, a third-year Computer Engineering student at KMITL who loves turning ideas into interactive web experiences.</p>
-            <p className="bio">I build responsive applications with React, Next.js, and TypeScript. I’m particularly interested in 3D interfaces, real-time systems, and the connection between software and hardware.</p>
+            <p className="bio">Hi, I’m Pooh, a third-year Computer Engineering student at KMITL focused on frontend and full-stack development.</p>
+            <p className="bio">I’ve built web apps with Next.js and TypeScript, written a FastAPI authentication service and designed a PostgreSQL database for coursework. I now lead a team of two building VocabEng, an English exam prep platform.</p>
             <div className="actions">
               <a className="primary" href="#projects">View Projects <span>↓</span></a>
               <a className="secondary" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/aniwat-yakham">LinkedIn <span>↗</span></a>
-              <a className="resume-shortcut" href="/Aniwat-Yakham-Resume.pdf" download>Download Resume ↓</a>
+              <a className="resume-shortcut" href="/Aniwat-Yakham-Full-Stack-Resume.pdf" download>Download Resume ↓</a>
             </div>
           </div>
           <Portrait />
@@ -227,7 +227,7 @@ export default function App() {
             <i key={i} style={{left:(i*37.41)%100+"%",animationDelay:-(i*3.13%6)+"s",animationDuration:3+i%5+"s"}}/>)}</div>
           <div className="degree">
           <p className="mono">EDUCATION</p>
-          <h2>B.Eng. in Computer Engineering</h2>
+          <h2>Bachelor of Engineering in Computer Engineering</h2>
           <p>King Mongkut’s Institute of Technology Ladkrabang, Prince of Chumphon Campus</p>
           <p>2024 – 2028 (expected) · Third year · GPA 3.54 / 4.00</p>
           <p>Thai (native) · English (B1, University English Proficiency Assessment)</p>
@@ -241,13 +241,12 @@ export default function App() {
           <div className="detail">
             <div><p className="mono">EXPERIENCE</p><h2>Leadership &amp; Collaboration</h2></div>
             <div>
-              <article id="door">
-                <p className="mono">October 2026</p>
-                <h3>API Developer</h3>
-                <strong>Door Authentication System</strong>
+              <article>
+                <p className="mono">December 2026</p>
+                <h3>Student Speaker</h3>
+                <strong>Computer Engineering Outreach</strong>
                 <ul>
-                  <li>Built a Python authentication API with FastAPI for a door access project involving seven teams.</li>
-                  <li>Handed the API over to teammates who coordinated server access and RADIUS credentials.</li>
+                  <li>Introduced 150+ high school students to computer engineering coursework and career paths.</li>
                 </ul>
               </article>
               <article>
@@ -255,27 +254,18 @@ export default function App() {
                 <h3>Competition Staff</h3>
                 <strong>TESA Top Gun Rally 2026</strong>
                 <ul>
-                  <li>Supported a national embedded systems competition with 56 university teams from across Thailand.</li>
-                  <li>Worked directly with 3 teams (15 participants), shared event updates, and facilitated pre-competition training.</li>
-                  <li>Helped prepare the venue, coordinate logistics, and resolve issues on site.</li>
+                  <li>Supported 15 competitors across three teams and resolved on-site issues at a national event involving 56 teams.</li>
                 </ul>
               </article>
-              <article>
-                <p className="mono">December 2026</p>
-                <h3>Student Speaker</h3>
-                <strong>Computer Engineering Outreach Program</strong>
+              <article id="door">
+                <p className="mono">October 2026 · Completed</p>
+                <h3>API Developer</h3>
+                <strong>Door Authentication System</strong>
                 <ul>
-                  <li>Spoke to 150+ high school students about computer engineering, study paths, and career opportunities.</li>
-                  <li>Explained technical concepts in clear, engaging language for a high school audience.</li>
+                  <li>Developed a Python authentication API with FastAPI for a lab access system built by seven student teams in our Information and Computer Security course.</li>
+                  <li>Verified credentials through RADIUS and issued a JWT after each successful login.</li>
                 </ul>
-              </article>
-              <article>
-                <p className="mono">December 2026</p>
-                <h3>Network Setup Staff</h3>
-                <strong>University Training Workshop</strong>
-                <ul>
-                  <li>Configured routers and wireless access points for hands-on networking exercises.</li>
-                </ul>
+                <a href="https://github.com/Kanaphat4539/Door-Authentication-System" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
               </article>
             </div>
           </div>
@@ -309,22 +299,23 @@ export default function App() {
             <img src="/images/aniwat.webp" alt="Aniwat Yakham in a navy engineering workshop shirt" width="627" height="855" loading="lazy"/>
             <figcaption>Aniwat Yakham</figcaption>
           </figure>
-          <div><p className="mono">RESUME</p><h2>Developer resume</h2><p>Frontend &amp; Full-Stack Developer</p></div>
+          <div><p className="mono">RESUME</p><h2>Developer resume</h2><p>Full-Stack Developer Intern</p></div>
           <div className="resume-actions">
-            <a href="/Aniwat-Yakham-Resume.pdf" download>
+            <a href="/Aniwat-Yakham-Full-Stack-Resume.pdf" download>
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
               </svg>
               Download Resume
             </a>
-            <a href="/Aniwat-Yakham-Resume.pdf" target="_blank" rel="noopener">View PDF ↗</a>
+            <a href="/Aniwat-Yakham-Full-Stack-Resume.pdf" target="_blank" rel="noopener">View PDF ↗</a>
           </div>
         </section>
         <section className="closing" id="contact">
           <div>
             <p className="mono">CONTACT</p>
             <h2>Let’s connect</h2>
-            <p>Available for a frontend internship<br />1 May 2027 – 1 November 2027</p>
+            <p>I’m looking for a six-month internship where I can build software with experienced developers and learn from them.</p>
+            <p>Seeking a Frontend Developer Intern, Full-Stack Developer Intern or Software Developer Intern role<br />1 May 2027 – 1 November 2027</p>
           </div>
           <div className="contact-links">
             <a href="tel:+66987294984"><small>Phone</small>098 729 4984</a>

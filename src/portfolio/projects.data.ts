@@ -13,7 +13,7 @@ export type Project = {
   title: string;
   role: string;
   date: string;
-  status: "Completed" | "Live demo";
+  status: "Completed" | "In Progress";
   stack: string[];
   summary: string;
   problem: string;
@@ -43,16 +43,16 @@ const entries: Project[] = [
   {
     id: "badminton",
     title: "Badminton Court Booking System",
-    role: "Frontend Developer",
-    date: "Jul – Oct 2026",
+    role: "Frontend Developer | Database Design (Coursework)",
+    date: "July – October 2026",
     status: "Completed",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Axios", "REST API"],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL (coursework)"],
     summary: "Players can check court availability on a bilingual calendar, choose an open time slot and check in with a QR code.",
     problem: "Players need to know which courts are available on a given day before they make a booking.",
-    responsibilities: "I built the booking calendar, connected it to the availability API and added QR check-in.",
+    responsibilities: "I built the bilingual calendar and QR check-in. Each of us on the four-person team designed and implemented a separate PostgreSQL database for our Database Systems course. Our backend teammate managed the team’s MySQL database.",
     features: ["Thai and English date formats", "Availability by date with booked slots disabled", "QR code check-in"],
     challenge: "An empty list of times could mean that all courts are booked or that the request failed.",
-    solution: "I fetched availability through Axios when the date changed, disabled booked times and displayed separate loading and error messages.",
+    solution: "I fetched availability from the REST API when the date changed, disabled booked times and displayed separate loading and error messages.",
     lesson: "Availability and request status answer different questions. Showing both helps players decide whether to retry or pick another time.",
     github: "https://github.com/Kanaphat4539/Book-a-Badminton_Court",
     shots: [
@@ -65,12 +65,12 @@ const entries: Project[] = [
     id: "security",
     title: "Security Door Lock",
     role: "Frontend Developer",
-    date: "Jul – Aug 2026",
+    date: "July – August 2026",
     status: "Completed",
-    stack: ["React", "Next.js", "TypeScript", "Socket.IO"],
+    stack: ["Next.js", "TypeScript", "Socket.IO"],
     summary: "A real-time dashboard for monitoring RFID door activity, reviewing the latest 50 access events and checking the live connection.",
     problem: "Staff need to distinguish a quiet entrance from a disconnected activity feed.",
-    responsibilities: "I built reusable React dashboard components and connected the access log to Socket.IO.",
+    responsibilities: "I built a reusable React component for entry counts, denied attempts, users and active cards and connected the access log to Socket.IO.",
     features: ["Live RFID access logs with up to 50 recent events", "Entry, denied attempt, user and active card statistics", "Connection status indicator"],
     challenge: "An unchanged log can look normal even when the live connection has dropped.",
     solution: "I displayed the connection status alongside the live updates and used the same component for four dashboard metrics.",
@@ -85,12 +85,12 @@ const entries: Project[] = [
     id: "vocabeng",
     title: "VocabEng",
     role: "Frontend Developer & Project Lead",
-    date: "Dec 2026 – Present",
-    status: "Live demo",
-    stack: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Figma", "Blender", "Vercel"],
+    date: "December 2026 – Present",
+    status: "In Progress",
+    stack: ["Next.js", "React", "TypeScript", "Figma", "Blender", "Vercel"],
     summary: "I lead a two-person team building an English exam prep app. Try the live demo to explore the Campus life lesson map and start a grammar exercise.",
     problem: "Students preparing for their English exit exam need a clear next step when they return to practice.",
-    responsibilities: "I plan and assign tasks, track progress, build the frontend and manage Vercel deployments through GitHub.",
+    responsibilities: "I built the lesson map so students can start or resume lessons, designed a 23-frame Figma prototype and created a 3D mascot in Blender. I coordinate tasks and manage deployments through GitHub and Vercel.",
     features: ["Live demo — sign in without credentials, choose a lesson and track unit progress using sample data.", "Figma prototype — the original listening question layout from our 23-frame design.", "Planned lessons — Past simple and Short talks."],
     challenge: "The learning path needs to show completed lessons and make unfinished work easy to find.",
     solution: "I translated our Figma flow into a React map that highlights the recommended lesson and separates available lessons from planned ones.",
