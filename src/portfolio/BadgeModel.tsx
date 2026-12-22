@@ -38,7 +38,7 @@ function printFace(image:HTMLImageElement, back:boolean){
   c.font="bold 64px Arial";
   c.fillStyle="#f3f7ff";c.fillText("AY",55,107);
   c.font="bold 31px monospace";c.textAlign="right";
-  c.fillStyle="#65caff";c.fillText(back?"GITHUB":"KMITL / CE",745,100);
+  c.fillStyle="#65caff";c.fillText(back?"GITHUB":"KMITL PCC / CE",745,100);
   c.textAlign="center";
   c.save();c.beginPath();c.roundRect(55,190,690,610,22);c.clip();
   if(back){

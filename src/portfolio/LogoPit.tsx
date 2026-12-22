@@ -1,7 +1,7 @@
 import {useEffect,useRef} from "react";
-import {siReact,siNextdotjs,siTypescript,siDocker,siPython,siFigma,siGit,siTailwindcss,siJavascript,siFastapi} from "simple-icons";
+import {siReact,siNextdotjs,siTypescript,siDocker,siPython,siFigma,siGit,siTailwindcss,siJavascript,siFastapi,siHtml5,siCss} from "simple-icons";
 
-const logos=[siReact,siNextdotjs,siTypescript,siDocker,siPython,siFigma,siGit,siTailwindcss,siJavascript,siFastapi];
+const logos=[siReact,siNextdotjs,siTypescript,siDocker,siPython,siFigma,siGit,siTailwindcss,siJavascript,siFastapi,siHtml5,siCss];
 
 export function LogoPit(){
   const ref=useRef<HTMLDivElement>(null);
@@ -21,10 +21,11 @@ export function LogoPit(){
     function layout(){
       if(!visible)return;
       width=pit.clientWidth;height=pit.clientHeight;r=balls[0].el.offsetWidth/2;
-      const cols=width<620?5:10;
+      const cols=width<6*r*2?4:6;
+      const rows=Math.ceil(balls.length/cols);
       balls.forEach((p,i)=>{
         p.x=width*(i%cols+.5)/cols;
-        p.y=height*(cols===5?(i<5?.27:.7):(.4+.14*Math.sin(i*3.8)));
+        p.y=height*(Math.floor(i/cols)+.5)/rows;
         p.vx=100*Math.sin(i*12);p.vy=0;
       });
       draw();wake();

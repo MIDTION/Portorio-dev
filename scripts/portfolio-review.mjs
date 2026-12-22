@@ -3,7 +3,7 @@ import { mkdir, readFile } from "node:fs/promises";
 import { chromium } from "playwright-core";
 import { preview } from "vite";
 
-const out="artifacts/review";
+const out="artifacts/phase52";
 await mkdir(out,{recursive:true});
 const server=await preview({preview:{host:"127.0.0.1",port:0}});
 const base="http://127.0.0.1:"+server.httpServer.address().port;
@@ -105,9 +105,9 @@ try {
     assert((await readFile(await download.path())).equals(original));
   }
   const [popup]=await Promise.all([p.waitForEvent("popup"),p.locator('#resume a[target]').click()]);
-  await popup.waitForURL("**/Aniwat-Yakham-Full-Stack-Resume.pdf");
+  await popup.waitForURL(url=>url.pathname.endsWith("/Aniwat-Yakham-Full-Stack-Resume.pdf") && url.searchParams.has("v"));
   await popup.close();
-  for(const url of await p.locator('a[href$=".pdf"]').evaluateAll(links=>Array.from(new Set(links.map(l=>l.href))))){
+  for(const url of await p.locator('a[href*=".pdf"]').evaluateAll(links=>Array.from(new Set(links.map(l=>l.href))))){
     const res=await p.request.get(url);
     assert.equal(res.status(),200);
     assert.equal((await res.body()).subarray(0,5).toString(),"%PDF-");

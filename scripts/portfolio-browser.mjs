@@ -71,6 +71,12 @@ try {
         visible.forEach(name => categories.add(name));
       }
     }
+    assert.equal(categories.size, 18);
+    for (const name of ["HTML", "CSS"]) {
+      await p.locator(".tool").filter({has:p.getByText(name,{exact:true})}).click();
+      await p.locator("#skill-title").filter({hasText:name}).waitFor();
+      await p.keyboard.press("Escape");
+    }
     await p.locator(".tool").filter({hasText:/FastAPI/}).click();
     await p.locator("#skills dialog a").click();
     await p.waitForURL("**/#door");
@@ -101,7 +107,7 @@ try {
     await study.locator(".close-modal").click();
     await study.waitFor({state:"hidden"});
     assert(await opener.evaluate(el => el === document.activeElement));
-    assert.equal(await p.locator("#projects article").count(), 3);
+    assert.equal(await p.locator("#projects article").count(), 4);
     const [resume] = await Promise.all([
       p.waitForEvent("download"),
       p.locator("#resume a[download]").click(),

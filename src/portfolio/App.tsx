@@ -6,6 +6,9 @@ import { flushSync } from "react-dom";
 import { Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Projects } from "./Projects";
 
+const resumeFile = "Aniwat-Yakham-Full-Stack-Resume.pdf";
+const resumeUrl = "/" + resumeFile + "?v=d70cb967327c";
+
 function Trace() {
   return (
     <svg
@@ -212,12 +215,12 @@ export default function App() {
             <p className="availability"><span aria-hidden="true" className="led" />Available for Internship · May 1 – Nov 1, 2027</p>
             <h1>ANIWAT YAKHAM</h1>
             <h2>Frontend &amp; Full-Stack Developer</h2>
-            <p className="bio">Hi, I’m Pooh, a third-year Computer Engineering student at KMITL focused on frontend and full-stack development.</p>
-            <p className="bio">I’ve built web apps with Next.js and TypeScript, written a FastAPI authentication service and designed a PostgreSQL database for coursework. I now lead a team of two building VocabEng, an English exam prep platform.</p>
+            <p className="bio">Hi, I’m Pooh, a third-year Computer Engineering student at KMITL PCC with experience building web applications using Next.js and TypeScript.</p>
+            <p className="bio">I’ve developed a FastAPI authentication service, designed a PostgreSQL database and built a real-time RFID dashboard. I’m currently leading a two-person team developing VocabEng, an English exam preparation app.</p>
             <div className="actions">
               <a className="primary" href="#projects">View Projects <span>↓</span></a>
               <a className="secondary" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/aniwat-yakham">LinkedIn <span>↗</span></a>
-              <a className="resume-shortcut" href="/Aniwat-Yakham-Full-Stack-Resume.pdf" download>Download Resume ↓</a>
+              <a className="resume-shortcut" href={resumeUrl} download={resumeFile}>Download Resume ↓</a>
             </div>
           </div>
           <Portrait />
@@ -228,9 +231,9 @@ export default function App() {
           <div className="degree">
           <p className="mono">EDUCATION</p>
           <h2>Bachelor of Engineering in Computer Engineering</h2>
-          <p>King Mongkut’s Institute of Technology Ladkrabang, Prince of Chumphon Campus</p>
-          <p>2024 – 2028 (expected) · Third year · GPA 3.54 / 4.00</p>
-          <p>Thai (native) · English (B1, University English Proficiency Assessment)</p>
+          <p>King Mongkut’s Institute of Technology Ladkrabang, Prince of Chumphon Campus (KMITL PCC)</p>
+          <p>2024 – 2028 (Expected) · Third Year · GPA 3.54 / 4.00</p>
+          <p>Thai (Native) · English (A2 – Basic)</p>
           </div>
           <Suspense fallback={null}><Pass /></Suspense>
         </section>
@@ -256,16 +259,6 @@ export default function App() {
                 <ul>
                   <li>Supported 15 competitors across three teams and resolved on-site issues at a national event involving 56 teams.</li>
                 </ul>
-              </article>
-              <article id="door">
-                <p className="mono">October 2026 · Completed</p>
-                <h3>API Developer</h3>
-                <strong>Door Authentication System</strong>
-                <ul>
-                  <li>Developed a Python authentication API with FastAPI for a lab access system built by seven student teams in our Information and Computer Security course.</li>
-                  <li>Verified credentials through RADIUS and issued a JWT after each successful login.</li>
-                </ul>
-                <a href="https://github.com/Kanaphat4539/Door-Authentication-System" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
               </article>
             </div>
           </div>
@@ -301,13 +294,13 @@ export default function App() {
           </figure>
           <div><p className="mono">RESUME</p><h2>Developer resume</h2><p>Full-Stack Developer Intern</p></div>
           <div className="resume-actions">
-            <a href="/Aniwat-Yakham-Full-Stack-Resume.pdf" download>
+            <a href={resumeUrl} download={resumeFile}>
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
               </svg>
               Download Resume
             </a>
-            <a href="/Aniwat-Yakham-Full-Stack-Resume.pdf" target="_blank" rel="noopener">View PDF ↗</a>
+            <a href={resumeUrl} target="_blank" rel="noopener">View PDF ↗</a>
           </div>
         </section>
         <section className="closing" id="contact">

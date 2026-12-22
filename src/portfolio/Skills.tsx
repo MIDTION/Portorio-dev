@@ -1,6 +1,6 @@
 import { LogoPit } from "./LogoPit";
 import { useRef, useState } from "react";
-import { siJavascript, siTypescript, siPython, siReact, siNextdotjs, siTailwindcss, siNodedotjs, siFastapi, siPostgresql, siMysql, siGit, siDocker, siFigma, siVercel } from "simple-icons";
+import { siHtml5, siCss, siJavascript, siTypescript, siPython, siReact, siNextdotjs, siTailwindcss, siNodedotjs, siFastapi, siPostgresql, siMysql, siGit, siDocker, siFigma, siVercel } from "simple-icons";
 
 type Item = [string, string, {path:string} | string, string?];
 const groups:Record<string,Item[]> = {
@@ -11,6 +11,8 @@ const groups:Record<string,Item[]> = {
     ["SQL","Relational queries, joins and filtering.","SQL"],
   ],
   "Frontend":[
+    ["HTML","Structured web pages using semantic HTML, forms and accessible interface elements.",siHtml5],
+    ["CSS","Styled responsive layouts, typography and interactive interface elements.",siCss],
     ["React","Reusable dashboard components and interactive lesson maps.",siReact,"Security Door Lock"],
     ["Next.js","Responsive booking pages and date selection.",siNextdotjs,"Badminton Court Booking System"],
     ["Tailwind CSS","Responsive styling for booking screens.",siTailwindcss,"Badminton Court Booking System"],
@@ -30,7 +32,7 @@ const groups:Record<string,Item[]> = {
   ],
 };
 const all=Object.values(groups).flat();
-const core=[groups.Frontend[0],groups.Frontend[1],groups.Languages[1],groups["Backend & Databases"][1]];
+const core=["React","Next.js","TypeScript","FastAPI"].map(name=>all.find(item=>item[0]===name)!);
 const filters:Record<string,Item[]>={"Core Skills":core,...groups,"All skills":all};
 function Mark({item:[name,,icon]}:{item:Item}){
   return typeof icon==="string"?<b aria-hidden="true">{icon}</b>:

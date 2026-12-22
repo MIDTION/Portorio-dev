@@ -83,11 +83,11 @@ export function StudentBadge() {
     };
   },[]);
   return <div className="badge-stage">
-    <button ref={ref} type="button" className="student-card" aria-label="Swing Aniwat Yakham’s KMITL badge">
+    <button ref={ref} type="button" className="student-card" aria-label="Swing Aniwat Yakham’s KMITL PCC badge">
       <img src="/images/aniwat-kmitl.png" alt="Aniwat Yakham in uniform" draggable={false} loading="lazy"/>
       <strong>Aniwat Yakham</strong>
       <small>Computer Engineering</small>
-      <b>KMITL</b>
+      <b>KMITL PCC</b>
     </button>
   </div>;
 }

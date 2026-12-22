@@ -243,14 +243,14 @@ export function Pass() {
       <use href="#cord" stroke="#060919" strokeWidth="22" />
       <use href="#cord" stroke="#215eb0" strokeWidth="20" />
       <use href="#cord" stroke="#0a224d" strokeWidth="17" strokeDasharray="1 1"/>
-      <text fill="white" dy="5"><textPath href="#cord" startOffset="26%">KMITL</textPath></text>
+      <text fill="white" dy="5"><textPath href="#cord" startOffset="26%">KMITL PCC</textPath></text>
     </svg>
-    <button type="button" className="pass" aria-description={back?"Show Aniwat Yakham’s KMITL student badge":"Flip Aniwat Yakham’s KMITL student badge to GitHub QR code"} aria-pressed={back}
+    <button type="button" className="pass" aria-description={back?"Show Aniwat Yakham’s KMITL PCC student badge":"Flip Aniwat Yakham’s KMITL PCC student badge to GitHub QR code"} aria-pressed={back}
       onClick={e=>{if (!e.detail || !dragged.current) flip(!back)}}>
       <span className="clasp" />
       <span className="sleeve">
         <span className="face" aria-hidden={back}>
-          <strong>AY <small>KMITL / CE</small></strong>
+          <strong>AY <small>KMITL PCC / CE</small></strong>
           <img loading="lazy" width="1086" height="1448" draggable="false" src="/images/aniwat-kmitl.webp" alt="Aniwat Yakham" />
           <b>Aniwat Yakham</b>
           <small>Computer Engineering</small>

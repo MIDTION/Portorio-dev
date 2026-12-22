@@ -15,7 +15,10 @@ html{scroll-padding-top:96px;scrollbar-gutter:stable}
 .portfolio .skip:focus{position:fixed;z-index:10}
 .project.panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,44px);align-items:center}
 .project-body{min-width:0}
-.project:not(:has(.gallery)) .project-body{grid-column:1/-1}
+.auth-flow{display:grid;gap:20px;list-style:none;padding:0;margin:12px 0;text-align:center}
+.auth-flow li{position:relative;border:1px solid var(--mint);border-radius:12px;padding:10px;background:var(--bg)}
+.auth-flow li+li::before{content:"↓";position:absolute;bottom:100%;left:50%;transform:translateX(-50%);line-height:20px;color:var(--mint)}
+.project:not(:has(.gallery,.auth-flow)) .project-body{grid-column:1/-1}
 .project-body .mono,.study .mono{color:var(--mint);font-size:.8rem}
 .project-body .project-role{color:var(--text)}
 .project-links a,.project-links button,.gallery-caption button,.slides button,.close-modal{
